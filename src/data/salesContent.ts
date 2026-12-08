@@ -1,3 +1,7 @@
+import cliente01Img from '../assets/images/cliente_01_marcelo.webp';
+import cliente02Img from '../assets/images/cliente_02_paulo.webp';
+import cliente03Img from '../assets/images/cliente_03_sergio.webp';
+
 export const ASSETS = {
   heroMockup: 'https://i.ibb.co/xNGmSPG/MOCKUP-PRINCIPAL.webp',
   heroProof: 'https://i.ibb.co/qY0QBXq0/FILE.webp',
@@ -171,21 +175,21 @@ export const TESTIMONIALS = [
   {
     name: 'Marcelo Souza',
     location: 'Campinas/SP',
-    photo: '/src/assets/images/cliente_01_marcelo.webp',
+    photo: cliente01Img,
     quote:
       'Eu sempre fiz móvel grande, mas era um sufoco pra fechar venda. Comecei a levar os brinquedinhos pra feira e agora vendo toda semana. O projeto já vem com medida e preço, é só cortar e montar.',
   },
   {
     name: 'Paulo Henrique Lima',
     location: 'Goiânia/GO',
-    photo: '/src/assets/images/cliente_02_paulo.webp',
+    photo: cliente02Img,
     quote:
       'Sou marceneiro há mais de 20 anos e achei que não precisava de projeto pronto. Me enganei: os planos de corte me economizam um tempão e a madeira rende muito mais. Recomendo.',
   },
   {
     name: 'Sérgio Oliveira',
     location: 'Salvador/BA',
-    photo: '/src/assets/images/cliente_03_sergio.webp',
+    photo: cliente03Img,
     quote:
       'Nunca tinha feito nada pra pet. Fiz o playground de parede seguindo o passo a passo, postei no Instagram e no outro dia já tinha encomenda. Hoje é minha renda extra todo mês.',
   },
