@@ -8,6 +8,7 @@
       name="description"
       content="Material digital em PDF com 50 projetos visuais de marcenaria felina, medidas sugeridas, materiais, planos de corte e orientações passo a passo."
     />
+    <link rel="canonical" href="https://marcenaria-felina.vercel.app/" />
     <meta property="og:title" content="50 Projetos Visuais de Marcenaria Felina" />
     <meta
       property="og:description"
@@ -17,32 +18,62 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#4A210E" />
 
-    <link rel="preconnect" href="https://i.ibb.co" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link
       rel="preload"
       as="image"
-      href="https://i.ibb.co/xNGmSPG/MOCKUP-PRINCIPAL.webp"
+      imagesrcset="/images/mockup_principal_400.webp 400w, /images/mockup_principal_680.webp 680w"
+      imagesizes="(max-width: 640px) 92vw, 520px"
       fetchpriority="high"
     />
-
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;500;600&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;500;600&display=swap"
-      />
-    </noscript>
   </head>
   <body class="bg-[#4A210E] text-white antialiased selection:bg-[#E87908] selection:text-white">
-    <div id="root"></div>
+    <div id="root">
+      <div class="min-h-screen w-full overflow-x-clip bg-[#4A210E] text-white">
+        <div class="w-full bg-[#B05600] px-4 py-2.5 text-center">
+          <p class="font-display text-xs font-extrabold tracking-wider text-white sm:text-sm">
+            OFERTA ESPECIAL • ACESSO IMEDIATO AO MATERIAL DIGITAL
+          </p>
+        </div>
+        <main>
+          <section class="bg-[#4A210E] px-4 pb-12 pt-8 text-center sm:pb-16 sm:pt-12">
+            <div class="mx-auto max-w-4xl">
+              <h1
+                class="font-display mx-auto max-w-3xl text-3xl font-black leading-[1.12] tracking-tight text-white sm:text-4xl md:text-5xl"
+                style="text-wrap: balance"
+              >
+                50 PROJETOS VISUAIS DE MARCENARIA <span class="text-[#E87908]">FELINA</span>
+              </h1>
+              <p
+                class="font-display mx-auto mt-4 max-w-3xl text-base font-bold leading-snug text-[#F5D9AC] sm:text-xl md:text-2xl"
+                style="text-wrap: balance"
+              >
+                FABRIQUE ARRANHADORES, PLAYGROUNDS E MÓVEIS PARA GATOS COM
+                <span class="text-[#E87908]">
+                  PROJETOS VISUAIS, MEDIDAS E ORIENTAÇÕES PASSO A PASSO!
+                </span>
+              </p>
+              <div class="mx-auto mt-6 max-w-[360px] sm:max-w-[520px]">
+                <img
+                  src="/images/mockup_principal_680.webp"
+                  srcset="/images/mockup_principal_400.webp 400w, /images/mockup_principal_680.webp 680w"
+                  sizes="(max-width: 640px) 92vw, 520px"
+                  alt="Mockup completo dos 50 Projetos Visuais de Marcenaria Felina e seis bônus exclusivos"
+                  width="680"
+                  height="680"
+                  loading="eager"
+                  decoding="sync"
+                  fetchpriority="high"
+                  class="mx-auto aspect-square h-auto w-full object-contain"
+                />
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

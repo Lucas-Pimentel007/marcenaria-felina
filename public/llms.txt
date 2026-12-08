@@ -1,0 +1,8 @@
+# 50 Projetos Visuais de Marcenaria Felina
+
+> Acervo digital em PDF com 50 projetos visuais de marcenaria felina, medidas sugeridas, materiais indicados, planos de corte ilustrados e orientações passo a passo de montagem.
+
+## Conteúdo Principal
+
+- [Página de Apresentação e Oferta](https://marcenaria-felina.vercel.app/): Detalhes dos 50 projetos visuais em formato A4, categorias incluídas, seis bônus exclusivos, garantia de 7 dias e perguntas frequentes.
+- [Planos e Acesso](https://marcenaria-felina.vercel.app/#planos): Comparativo entre o Plano Básico e o Plano Completo com pagamento único e acesso vitalício.

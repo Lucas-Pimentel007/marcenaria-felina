@@ -70,13 +70,13 @@ export default function UpgradeModal({ onClose }: UpgradeModalProps) {
           type="button"
           onClick={onClose}
           aria-label="Fechar oferta de upgrade"
-          className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full text-[#4A210E] transition-colors hover:bg-[#F5D9AC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E87908]"
+          className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full text-[#4A210E] transition-colors hover:bg-[#F5D9AC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B05600]"
         >
           <CloseIcon className="h-5 w-5" />
         </button>
 
         <div className="pr-8 text-center">
-          <p className="font-display text-xs font-extrabold uppercase tracking-wider text-[#E87908] sm:text-sm">
+          <p className="font-display text-xs font-extrabold uppercase tracking-wider text-[#B05600] sm:text-sm">
             OFERTA ESPECIAL DE UPGRADE
           </p>
           <h3
@@ -96,13 +96,15 @@ export default function UpgradeModal({ onClose }: UpgradeModalProps) {
 
         <div className="mx-auto mt-4 max-w-[260px]">
           <SafeImage
-            src={ASSETS.heroMockup}
+            src={ASSETS.heroMockup.src}
+            srcSet={ASSETS.heroMockup.srcSet}
+            sizes="260px"
             alt="Kit Completo 50 Projetos Visuais de Marcenaria Felina com os 6 bônus"
             width={260}
-            height={195}
+            height={260}
             loading="eager"
             decoding="async"
-            className="mx-auto aspect-[4/3] h-auto w-full object-contain"
+            className="mx-auto aspect-square h-auto w-full object-contain"
           />
         </div>
 
@@ -122,7 +124,7 @@ export default function UpgradeModal({ onClose }: UpgradeModalProps) {
           <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#783B12]">
             Condição especial:
           </p>
-          <p className="font-display mt-0.5 text-3xl font-black text-[#E87908] tabular-nums sm:text-4xl">
+          <p className="font-display mt-0.5 text-3xl font-black text-[#B05600] tabular-nums sm:text-4xl">
             R$ 22,90
           </p>
           <p className="text-xs font-medium text-[#241A14]">Pagamento único.</p>
@@ -137,7 +139,7 @@ export default function UpgradeModal({ onClose }: UpgradeModalProps) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackInitiateCheckout('upgrade')}
-            className="font-display flex min-h-[52px] w-full items-center justify-center rounded-xl bg-[#E87908] px-5 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-md transition-colors hover:bg-[#D26A03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A210E] sm:text-base"
+            className="font-display flex min-h-[52px] w-full items-center justify-center rounded-xl bg-[#B05600] px-5 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-md transition-colors hover:bg-[#964900] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A210E] sm:text-base"
           >
             SIM! QUERO OS 6 BÔNUS POR APENAS R$ 5 A MAIS
           </a>

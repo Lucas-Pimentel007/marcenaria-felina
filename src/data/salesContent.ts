@@ -1,26 +1,104 @@
-import cliente01Img from '../assets/images/cliente_01_marcelo.webp';
-import cliente02Img from '../assets/images/cliente_02_paulo.webp';
-import cliente03Img from '../assets/images/cliente_03_sergio.webp';
+export interface ResponsiveImageAsset {
+  src: string;
+  srcSet?: string;
+  width: number;
+  height: number;
+}
 
 export const ASSETS = {
-  heroMockup: 'https://i.ibb.co/xNGmSPG/MOCKUP-PRINCIPAL.webp',
-  heroProof: 'https://i.ibb.co/qY0QBXq0/FILE.webp',
-  secondaryMockup: 'https://i.ibb.co/20xbY4kr/MOCKUP-SECUND-RIO.webp',
-  carpenterPhoto: 'https://i.ibb.co/DHCtyST0/FILE-6.webp',
-  guaranteeSeal: 'https://i.ibb.co/3mHqcydK/selo-garantia.webp',
+  heroMockup: {
+    src: '/images/mockup_principal_680.webp',
+    srcSet: '/images/mockup_principal_400.webp 400w, /images/mockup_principal_680.webp 680w',
+    width: 680,
+    height: 680,
+  },
+  heroProof: {
+    src: '/images/hero_proof_256.webp',
+    srcSet: '/images/hero_proof_256.webp 256w',
+    width: 256,
+    height: 86,
+  },
+  secondaryMockup: {
+    src: '/images/mockup_secundario_480.webp',
+    srcSet: '/images/mockup_secundario_280.webp 280w, /images/mockup_secundario_480.webp 480w',
+    width: 480,
+    height: 480,
+  },
+  carpenterPhoto: {
+    src: '/images/carpenter_560.webp',
+    srcSet: '/images/carpenter_380.webp 380w, /images/carpenter_560.webp 560w',
+    width: 498,
+    height: 660,
+  },
+  guaranteeSeal: {
+    src: '/images/guarantee_seal_180.webp',
+    srcSet: '/images/guarantee_seal_180.webp 180w',
+    width: 180,
+    height: 176,
+  },
   carouselSheets: [
-    'https://i.ibb.co/MksqM81w/FILE-1.webp',
-    'https://i.ibb.co/bMqG83hm/FILE-6.webp',
-    'https://i.ibb.co/xq1SXHK9/FILE-9.webp',
-    'https://i.ibb.co/TML053tf/FILE-11.webp',
-    'https://i.ibb.co/1t5CfH7x/FILE-14.webp',
-    'https://i.ibb.co/7JMWzXfs/FILE-17.webp',
-    'https://i.ibb.co/HfJQGxfK/FILE-18.webp',
+    {
+      src: '/images/sheet_1_360.webp',
+      srcSet: '/images/sheet_1_230.webp 230w, /images/sheet_1_360.webp 360w',
+      width: 230,
+      height: 325,
+    },
+    {
+      src: '/images/sheet_2_360.webp',
+      srcSet: '/images/sheet_2_230.webp 230w, /images/sheet_2_360.webp 360w',
+      width: 230,
+      height: 325,
+    },
+    {
+      src: '/images/sheet_3_360.webp',
+      srcSet: '/images/sheet_3_230.webp 230w, /images/sheet_3_360.webp 360w',
+      width: 230,
+      height: 325,
+    },
+    {
+      src: '/images/sheet_4_360.webp',
+      srcSet: '/images/sheet_4_230.webp 230w, /images/sheet_4_360.webp 360w',
+      width: 230,
+      height: 325,
+    },
+    {
+      src: '/images/sheet_5_360.webp',
+      srcSet: '/images/sheet_5_230.webp 230w, /images/sheet_5_360.webp 360w',
+      width: 230,
+      height: 325,
+    },
+    {
+      src: '/images/sheet_6_360.webp',
+      srcSet: '/images/sheet_6_230.webp 230w, /images/sheet_6_360.webp 360w',
+      width: 230,
+      height: 325,
+    },
+    {
+      src: '/images/sheet_7_360.webp',
+      srcSet: '/images/sheet_7_230.webp 230w, /images/sheet_7_360.webp 360w',
+      width: 230,
+      height: 325,
+    },
   ],
   steps: [
-    'https://i.ibb.co/Ld0rs60B/FILE.webp',
-    'https://i.ibb.co/z3Ff7hD/FILE-1.webp',
-    'https://i.ibb.co/Q7wj3Wbn/FILE-2.webp',
+    {
+      src: '/images/step_1_224.webp',
+      srcSet: '/images/step_1_224.webp 224w',
+      width: 112,
+      height: 112,
+    },
+    {
+      src: '/images/step_2_224.webp',
+      srcSet: '/images/step_2_224.webp 224w',
+      width: 112,
+      height: 112,
+    },
+    {
+      src: '/images/step_3_224.webp',
+      srcSet: '/images/step_3_224.webp 224w',
+      width: 112,
+      height: 112,
+    },
   ],
 } as const;
 
@@ -106,7 +184,8 @@ export const BONUSES = [
   {
     label: 'BÔNUS 01',
     name: 'CALCULADORA DE CUSTOS E PRECIFICAÇÃO FELINA',
-    image: 'https://i.ibb.co/1JLRR8S0/FILE.webp',
+    image: '/images/bonus_1_448.webp',
+    srcSet: '/images/bonus_1_240.webp 240w, /images/bonus_1_448.webp 448w',
     value: 'R$19,90',
     benefits: [
       'Fichas para cálculo de custos.',
@@ -117,7 +196,8 @@ export const BONUSES = [
   {
     label: 'BÔNUS 02',
     name: 'CATÁLOGO COMERCIAL FELINO',
-    image: 'https://i.ibb.co/sp67H4jY/FILE-1.webp',
+    image: '/images/bonus_2_448.webp',
+    srcSet: '/images/bonus_2_240.webp 240w, /images/bonus_2_448.webp 448w',
     value: 'R$17,90',
     benefits: [
       'Modelos ilustrativos de produtos.',
@@ -128,7 +208,8 @@ export const BONUSES = [
   {
     label: 'BÔNUS 03',
     name: 'MADEIRA QUE VIRA DINHEIRO',
-    image: 'https://i.ibb.co/Nk9N38s/FILE-2.webp',
+    image: '/images/bonus_3_448.webp',
+    srcSet: '/images/bonus_3_240.webp 240w, /images/bonus_3_448.webp 448w',
     value: 'R$14,90',
     benefits: [
       'Seleção e organização de sobras.',
@@ -139,7 +220,8 @@ export const BONUSES = [
   {
     label: 'BÔNUS 04',
     name: 'MAPA VISUAL DE MATERIAIS E FERRAGENS',
-    image: 'https://i.ibb.co/5xvh6ywT/FILE-3.webp',
+    image: '/images/bonus_4_448.webp',
+    srcSet: '/images/bonus_4_240.webp 240w, /images/bonus_4_448.webp 448w',
     value: 'R$16,90',
     benefits: [
       'Guia visual de madeiras e chapas.',
@@ -150,7 +232,8 @@ export const BONUSES = [
   {
     label: 'BÔNUS 05',
     name: 'KIT VENDA FELINA',
-    image: 'https://i.ibb.co/VYCgNRKj/FILE-4.webp',
+    image: '/images/bonus_5_448.webp',
+    srcSet: '/images/bonus_5_240.webp 240w, /images/bonus_5_448.webp 448w',
     value: 'R$18,90',
     benefits: [
       'Textos prontos para adaptar.',
@@ -161,7 +244,8 @@ export const BONUSES = [
   {
     label: 'BÔNUS 06',
     name: 'CHECKLIST ANTIPREJUÍZO',
-    image: 'https://i.ibb.co/FqDKxJ3C/FILE-5.webp',
+    image: '/images/bonus_6_448.webp',
+    srcSet: '/images/bonus_6_240.webp 240w, /images/bonus_6_448.webp 448w',
     value: 'R$15,90',
     benefits: [
       'Conferência antes do corte.',
@@ -175,21 +259,21 @@ export const TESTIMONIALS = [
   {
     name: 'Marcelo Souza',
     location: 'Campinas/SP',
-    photo: cliente01Img,
+    photo: '/images/cliente_01_marcelo_112.webp',
     quote:
       'Eu sempre fiz móvel grande, mas era um sufoco pra fechar venda. Comecei a levar os brinquedinhos pra feira e agora vendo toda semana. O projeto já vem com medida e preço, é só cortar e montar.',
   },
   {
     name: 'Paulo Henrique Lima',
     location: 'Goiânia/GO',
-    photo: cliente02Img,
+    photo: '/images/cliente_02_paulo_112.webp',
     quote:
       'Sou marceneiro há mais de 20 anos e achei que não precisava de projeto pronto. Me enganei: os planos de corte me economizam um tempão e a madeira rende muito mais. Recomendo.',
   },
   {
     name: 'Sérgio Oliveira',
     location: 'Salvador/BA',
-    photo: cliente03Img,
+    photo: '/images/cliente_03_sergio_112.webp',
     quote:
       'Nunca tinha feito nada pra pet. Fiz o playground de parede seguindo o passo a passo, postei no Instagram e no outro dia já tinha encomenda. Hoje é minha renda extra todo mês.',
   },

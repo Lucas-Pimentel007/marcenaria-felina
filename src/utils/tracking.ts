@@ -217,7 +217,6 @@ function loadMetaPixelScript(): void {
 
 export function initTrackingDeferred(): () => void {
   captureCampaignParams();
-  syncAllCheckoutTargets();
 
   if (typeof window === 'undefined' || typeof document === 'undefined') return () => {};
 
@@ -240,6 +239,8 @@ export function initTrackingDeferred(): () => void {
   document.addEventListener('click', handleBeforeClick, { capture: true, passive: true });
 
   const run = () => {
+    syncAllCheckoutTargets();
+
     if (!META_PIXEL_ID || !hasTrackingConsent()) return;
     loadMetaPixelScript();
 

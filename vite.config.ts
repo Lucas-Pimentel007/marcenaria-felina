@@ -12,6 +12,39 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      // Inlines the compiled CSS bundle into dist/index.html in production builds
+      // to eliminate 100% of render-blocking stylesheet network requests.
+      {
+        name: 'inline-production-css',
+        apply: 'build',
+        enforce: 'post',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          const htmlPath = path.join(distDir, 'index.html');
+          if (!fs.existsSync(htmlPath)) {
+            return;
+          }
+          let html = fs.readFileSync(htmlPath, 'utf8');
+          const linkRegex = /<link\s+rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/g;
+          let replaced = false;
+          html = html.replace(linkRegex, (match, href: string) => {
+            const relHref = href.startsWith('/') ? href.slice(1) : href;
+            const cssPath = path.join(distDir, relHref);
+            if (!fs.existsSync(cssPath)) {
+              return match;
+            }
+            const css = fs.readFileSync(cssPath, 'utf8');
+            replaced = true;
+            return `<style>${css}</style>`;
+          });
+          if (replaced) {
+            fs.writeFileSync(htmlPath, html, 'utf8');
+          }
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

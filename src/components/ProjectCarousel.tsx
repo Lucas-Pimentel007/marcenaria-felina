@@ -32,22 +32,24 @@ export function ProjectCarousel() {
               className="flex shrink-0 items-center"
               aria-hidden={seqIndex === 1 ? 'true' : undefined}
             >
-              {ASSETS.carouselSheets.map((src, idx) => (
+              {ASSETS.carouselSheets.map((sheet, idx) => (
                 <div
                   key={`${seqIndex}-${idx}`}
                   className="w-[210px] shrink-0 pr-3 sm:w-[230px]"
                 >
                   <div className="overflow-hidden rounded-lg bg-[#2A1207] shadow-md">
                     <SafeImage
-                      src={src}
+                      src={sheet.src}
+                      srcSet={sheet.srcSet}
+                      sizes="(max-width: 640px) 210px, 230px"
                       alt={
                         seqIndex === 0
                           ? `Ficha visual A4 de projeto de marcenaria felina ${idx + 1}`
                           : ''
                       }
-                      width={230}
-                      height={325}
-                      loading="eager"
+                      width={sheet.width}
+                      height={sheet.height}
+                      loading="lazy"
                       decoding="async"
                       fetchPriority="low"
                       className="block aspect-[210/297] h-auto w-full object-contain"

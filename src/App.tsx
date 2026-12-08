@@ -53,7 +53,7 @@ export default function App() {
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-[#4A210E] text-white">
       {/* 1. BARRA SUPERIOR PROMOCIONAL */}
-      <div className="w-full bg-[#E87908] px-4 py-2.5 text-center">
+      <div className="w-full bg-[#B05600] px-4 py-2.5 text-center">
         <p className="font-display text-xs font-extrabold tracking-wider text-white sm:text-sm">
           OFERTA ESPECIAL • ACESSO IMEDIATO AO MATERIAL DIGITAL
         </p>
@@ -81,18 +81,19 @@ export default function App() {
               </span>
             </p>
 
-            {/* Mockup Principal - LCP Element (sem molduras, sem fundo adicional, transparente) */}
-            <div className="mx-auto mt-6 max-w-[660px]">
+            {/* Mockup Principal - LCP Element (1:1 aspect ratio, self-hosted, responsive) */}
+            <div className="mx-auto mt-6 max-w-[360px] sm:max-w-[520px]">
               <SafeImage
-                src={ASSETS.heroMockup}
+                src={ASSETS.heroMockup.src}
+                srcSet={ASSETS.heroMockup.srcSet}
+                sizes="(max-width: 640px) 92vw, 520px"
                 alt="Mockup completo dos 50 Projetos Visuais de Marcenaria Felina e seis bônus exclusivos"
-                width={660}
-                height={495}
+                width={ASSETS.heroMockup.width}
+                height={ASSETS.heroMockup.height}
                 loading="eager"
                 decoding="sync"
                 fetchPriority="high"
-                sizes="(max-width: 640px) 92vw, 660px"
-                className="mx-auto aspect-[4/3] h-auto w-full object-contain"
+                className="mx-auto aspect-square h-auto w-full object-contain"
               />
             </div>
 
@@ -118,14 +119,14 @@ export default function App() {
                 <CheckIcon className="h-4 w-4 shrink-0" />
                 MATERIAL EM PDF
               </span>
-              <span aria-hidden="true" className="text-[#C47A2C]">
+              <span aria-hidden="true" className="text-[#F5D9AC]">
                 ·
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckIcon className="h-4 w-4 shrink-0" />
                 ACESSO VITALÍCIO
               </span>
-              <span aria-hidden="true" className="text-[#C47A2C]">
+              <span aria-hidden="true" className="text-[#F5D9AC]">
                 ·
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -134,7 +135,7 @@ export default function App() {
               </span>
             </div>
 
-            <p className="mt-5 text-xs font-medium text-white/90 sm:text-sm">
+            <p className="mt-5 text-xs font-medium text-white/95 sm:text-sm">
               Pagamento único • Acesso imediato • Compra segura.
             </p>
 
@@ -142,7 +143,7 @@ export default function App() {
               <a
                 href="#planos"
                 onClick={scrollToPlans}
-                className="font-display inline-flex min-h-[54px] w-full max-w-md items-center justify-center rounded-xl bg-[#E87908] px-7 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-lg transition-colors hover:bg-[#D26A03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5D9AC] sm:text-lg"
+                className="font-display inline-flex min-h-[54px] w-full max-w-md items-center justify-center rounded-xl bg-[#B05600] px-7 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-lg transition-colors hover:bg-[#964900] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5D9AC] sm:text-lg"
               >
                 QUERO MEUS 50 PROJETOS AGORA
               </a>
@@ -151,10 +152,12 @@ export default function App() {
             <div className="mx-auto mt-7 max-w-md">
               <div className="mx-auto w-28 sm:w-32">
                 <SafeImage
-                  src={ASSETS.heroProof}
+                  src={ASSETS.heroProof.src}
+                  srcSet={ASSETS.heroProof.srcSet}
+                  sizes="128px"
                   alt="Marceneiros e tutores utilizando projetos visuais de marcenaria felina"
-                  width={128}
-                  height={40}
+                  width={ASSETS.heroProof.width}
+                  height={ASSETS.heroProof.height}
                   loading="lazy"
                   decoding="async"
                   className="mx-auto h-auto w-full object-contain"
@@ -184,13 +187,14 @@ export default function App() {
               {/* Esquerda no desktop, primeiro no mobile */}
               <div className="mx-auto w-full overflow-hidden rounded-xl border border-[#C47A2C]/60 bg-[#4A210E] shadow-md">
                 <SafeImage
-                  src={ASSETS.carpenterPhoto}
+                  src={ASSETS.carpenterPhoto.src}
+                  srcSet={ASSETS.carpenterPhoto.srcSet}
+                  sizes="(max-width: 768px) 94vw, 560px"
                   alt="Marceneiro brasileiro em oficina apresentando o material de marcenaria felina"
-                  width={600}
-                  height={750}
+                  width={ASSETS.carpenterPhoto.width}
+                  height={ASSETS.carpenterPhoto.height}
                   loading="lazy"
                   decoding="async"
-                  sizes="(max-width: 768px) 94vw, 560px"
                   className="block h-auto w-full"
                 />
               </div>
@@ -249,7 +253,7 @@ export default function App() {
               <a
                 href="#planos"
                 onClick={scrollToPlans}
-                className="font-display inline-flex min-h-[52px] w-full max-w-sm items-center justify-center rounded-xl bg-[#E87908] px-7 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-md transition-colors hover:bg-[#D26A03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A210E]"
+                className="font-display inline-flex min-h-[52px] w-full max-w-sm items-center justify-center rounded-xl bg-[#B05600] px-7 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-md transition-colors hover:bg-[#964900] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A210E]"
               >
                 QUERO COMEÇAR A FABRICAR
               </a>
@@ -294,7 +298,7 @@ export default function App() {
             </h2>
 
             <div className="mt-8 rounded-2xl border border-[#C47A2C]/50 bg-[#FFF3E2] p-6 text-[#241A14] shadow-xl sm:p-8">
-              <p className="font-display text-xs font-extrabold uppercase tracking-widest text-[#E87908] sm:text-sm">
+              <p className="font-display text-xs font-extrabold uppercase tracking-widest text-[#B05600] sm:text-sm">
                 ACESSO IMEDIATO
               </p>
 
@@ -302,15 +306,17 @@ export default function App() {
                 Acesso imediato ao material completo
               </h3>
 
-              <div className="mx-auto mt-5 max-w-[360px]">
+              <div className="mx-auto mt-5 max-w-[320px] sm:max-w-[360px]">
                 <SafeImage
-                  src={ASSETS.heroMockup}
+                  src={ASSETS.heroMockup.src}
+                  srcSet={ASSETS.heroMockup.srcSet}
+                  sizes="(max-width: 640px) 320px, 360px"
                   alt="50 Projetos Visuais de Marcenaria Felina em PDF"
                   width={360}
-                  height={270}
+                  height={360}
                   loading="lazy"
                   decoding="async"
-                  className="mx-auto aspect-[4/3] h-auto w-full object-contain"
+                  className="mx-auto aspect-square h-auto w-full object-contain"
                 />
               </div>
 
@@ -336,7 +342,7 @@ export default function App() {
               <a
                 href="#planos"
                 onClick={scrollToPlans}
-                className="font-display inline-flex min-h-[54px] w-full max-w-md items-center justify-center rounded-xl bg-[#E87908] px-7 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-lg transition-colors hover:bg-[#D26A03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5D9AC]"
+                className="font-display inline-flex min-h-[54px] w-full max-w-md items-center justify-center rounded-xl bg-[#B05600] px-7 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-lg transition-colors hover:bg-[#964900] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5D9AC]"
               >
                 QUERO RECEBER MEUS 50 PROJETOS
               </a>
@@ -373,6 +379,8 @@ export default function App() {
                     <div className="mx-auto mb-5 w-48 sm:w-56">
                       <SafeImage
                         src={bonus.image}
+                        srcSet={bonus.srcSet}
+                        sizes="(max-width: 640px) 192px, 224px"
                         alt={`${bonus.label} - ${bonus.name}`}
                         width={224}
                         height={224}
@@ -382,7 +390,7 @@ export default function App() {
                       />
                     </div>
 
-                    <p className="font-display text-xs font-extrabold uppercase tracking-wider text-[#E87908]">
+                    <p className="font-display text-xs font-extrabold uppercase tracking-wider text-[#B05600]">
                       {bonus.label}
                     </p>
                     <h3 className="font-display mt-1 text-lg font-extrabold leading-snug text-[#4A210E] sm:text-xl">
@@ -401,8 +409,8 @@ export default function App() {
 
                   <div className="mt-5 border-t border-[#C47A2C]/35 pt-4 text-center">
                     <p className="font-display text-sm font-extrabold text-[#4A210E] tabular-nums">
-                      Valor: <span className="line-through opacity-75">{bonus.value}</span> -{' '}
-                      <span className="text-[#16A34A]">GRÁTIS</span>
+                      Valor: <span className="line-through opacity-80">{bonus.value}</span> -{' '}
+                      <span className="text-[#15803D]">GRÁTIS</span>
                     </p>
                     <p className="font-display mt-1 text-xs font-bold uppercase tracking-wide text-[#783B12]">
                       Bônus incluso apenas no plano completo
@@ -445,13 +453,15 @@ export default function App() {
 
                   <div className="mx-auto mt-5 max-w-[240px]">
                     <SafeImage
-                      src={ASSETS.secondaryMockup}
+                      src={ASSETS.secondaryMockup.src}
+                      srcSet={ASSETS.secondaryMockup.srcSet}
+                      sizes="240px"
                       alt="Mockup do Plano Básico - 50 Projetos Visuais de Marcenaria Felina"
                       width={240}
-                      height={180}
+                      height={240}
                       loading="lazy"
                       decoding="async"
-                      className="mx-auto aspect-[4/3] h-auto w-full object-contain"
+                      className="mx-auto aspect-square h-auto w-full object-contain"
                     />
                   </div>
 
@@ -462,7 +472,7 @@ export default function App() {
                         <span>{item}</span>
                       </li>
                     ))}
-                    <li className="flex items-start gap-2.5 text-[#6B5A50]">
+                    <li className="flex items-start gap-2.5 text-[#5A4A40]">
                       <XCircleIcon className="mt-0.5 h-4 w-4 shrink-0" />
                       <span>Não inclui os seis bônus exclusivos.</span>
                     </li>
@@ -481,7 +491,7 @@ export default function App() {
                     onFocus={prefetchModal}
                     onTouchStart={prefetchModal}
                     onClick={() => setIsUpgradeOpen(true)}
-                    className="font-display mt-5 flex min-h-[54px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#783B12] px-6 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-md transition-colors hover:bg-[#4A210E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E87908]"
+                    className="font-display mt-5 flex min-h-[54px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#783B12] px-6 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-md transition-colors hover:bg-[#4A210E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B05600]"
                   >
                     QUERO O PLANO BÁSICO
                   </button>
@@ -490,14 +500,14 @@ export default function App() {
 
               {/* PLANO COMPLETO (segundo no mobile, direita no desktop) */}
               <div className="relative flex flex-col justify-between rounded-2xl border-[3px] border-[#E87908] bg-[#FFF3E2] p-6 text-[#241A14] shadow-2xl sm:p-8">
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#E87908] px-4 py-1 text-center">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#B05600] px-4 py-1 text-center">
                   <span className="font-display text-xs font-extrabold uppercase tracking-wider text-white">
                     MAIS ESCOLHIDO
                   </span>
                 </div>
 
                 <div>
-                  <p className="font-display mt-2 text-center text-xs font-extrabold uppercase tracking-wider text-[#E87908]">
+                  <p className="font-display mt-2 text-center text-xs font-extrabold uppercase tracking-wider text-[#B05600]">
                     50 PROJETOS + 6 BÔNUS EXCLUSIVOS
                   </p>
                   <h3 className="font-display mt-1 text-center text-2xl font-black text-[#4A210E] sm:text-3xl">
@@ -506,13 +516,15 @@ export default function App() {
 
                   <div className="mx-auto mt-5 max-w-[260px]">
                     <SafeImage
-                      src={ASSETS.heroMockup}
+                      src={ASSETS.heroMockup.src}
+                      srcSet={ASSETS.heroMockup.srcSet}
+                      sizes="260px"
                       alt="Mockup do Plano Completo - 50 Projetos + 6 Bônus Exclusivos"
                       width={260}
-                      height={195}
+                      height={260}
                       loading="lazy"
                       decoding="async"
-                      className="mx-auto aspect-[4/3] h-auto w-full object-contain"
+                      className="mx-auto aspect-square h-auto w-full object-contain"
                     />
                   </div>
 
@@ -532,7 +544,7 @@ export default function App() {
 
                 <div className="mt-6 border-t border-[#C47A2C]/35 pt-6 text-center">
                   <p className="text-sm font-medium text-[#783B12]">Pagamento único de apenas:</p>
-                  <p className="font-display mt-1 text-4xl font-black text-[#E87908] tabular-nums sm:text-5xl">
+                  <p className="font-display mt-1 text-4xl font-black text-[#B05600] tabular-nums sm:text-5xl">
                     R$ 27,90
                   </p>
 
@@ -541,7 +553,7 @@ export default function App() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackInitiateCheckout('complete')}
-                    className="font-display mt-5 flex min-h-[56px] w-full items-center justify-center rounded-xl bg-[#E87908] px-6 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-lg transition-colors hover:bg-[#D26A03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A210E]"
+                    className="font-display mt-5 flex min-h-[56px] w-full items-center justify-center rounded-xl bg-[#B05600] px-6 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-lg transition-colors hover:bg-[#964900] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A210E]"
                   >
                     QUERO O PLANO COMPLETO
                   </a>
@@ -561,10 +573,12 @@ export default function App() {
           <div className="mx-auto max-w-2xl">
             <div className="mx-auto w-36 sm:w-44">
               <SafeImage
-                src={ASSETS.guaranteeSeal}
+                src={ASSETS.guaranteeSeal.src}
+                srcSet={ASSETS.guaranteeSeal.srcSet}
+                sizes="176px"
                 alt="Selo de Garantia de 7 dias"
-                width={176}
-                height={176}
+                width={ASSETS.guaranteeSeal.width}
+                height={ASSETS.guaranteeSeal.height}
                 loading="lazy"
                 decoding="async"
                 className="mx-auto aspect-square h-auto w-full object-contain"
@@ -615,10 +629,12 @@ export default function App() {
                 >
                   <div className="mb-4 w-24 sm:w-28">
                     <SafeImage
-                      src={step.image}
+                      src={step.image.src}
+                      srcSet={step.image.srcSet}
+                      sizes="112px"
                       alt={step.title}
-                      width={112}
-                      height={112}
+                      width={step.image.width}
+                      height={step.image.height}
                       loading="lazy"
                       decoding="async"
                       className="mx-auto aspect-square h-auto w-full object-contain"
@@ -638,7 +654,7 @@ export default function App() {
               <a
                 href="#planos"
                 onClick={scrollToPlans}
-                className="font-display inline-flex min-h-[52px] w-full max-w-sm items-center justify-center rounded-xl bg-[#E87908] px-7 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-md transition-colors hover:bg-[#D26A03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A210E]"
+                className="font-display inline-flex min-h-[52px] w-full max-w-sm items-center justify-center rounded-xl bg-[#B05600] px-7 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-md transition-colors hover:bg-[#964900] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A210E]"
               >
                 QUERO GARANTIR MEU ACESSO
               </a>
@@ -664,9 +680,9 @@ export default function App() {
                   key={item.question}
                   className="faq-item rounded-xl bg-white text-[#241A14] shadow-sm"
                 >
-                  <summary className="flex min-h-[52px] cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left font-display text-sm font-bold leading-snug text-[#4A210E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E87908] sm:text-base">
+                  <summary className="flex min-h-[52px] cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left font-display text-sm font-bold leading-snug text-[#4A210E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B05600] sm:text-base">
                     <span>{item.question}</span>
-                    <ChevronDownIcon className="faq-chevron h-5 w-5 shrink-0 text-[#E87908] transition-transform duration-150" />
+                    <ChevronDownIcon className="faq-chevron h-5 w-5 shrink-0 text-[#B05600] transition-transform duration-150" />
                   </summary>
                   <div className="border-t border-[#C47A2C]/20 px-5 py-4 text-sm leading-relaxed text-[#241A14] sm:text-[15px]">
                     {item.answer}
@@ -692,7 +708,7 @@ export default function App() {
               <a
                 href="#planos"
                 onClick={scrollToPlans}
-                className="font-display inline-flex min-h-[56px] w-full max-w-md items-center justify-center rounded-xl bg-[#E87908] px-7 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-lg transition-colors hover:bg-[#D26A03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5D9AC]"
+                className="font-display inline-flex min-h-[56px] w-full max-w-md items-center justify-center rounded-xl bg-[#B05600] px-7 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-lg transition-colors hover:bg-[#964900] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5D9AC]"
               >
                 SIM, QUERO MEUS PROJETOS DE MARCENARIA FELINA
               </a>

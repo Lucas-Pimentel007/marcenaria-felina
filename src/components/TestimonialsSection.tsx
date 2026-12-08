@@ -77,8 +77,9 @@ export function TestimonialsSection() {
                 </div>
 
                 <div
-                  className="mt-3 flex items-center gap-1"
+                  role="img"
                   aria-label="Avaliação de 5 de 5 estrelas"
+                  className="mt-3 flex items-center gap-1"
                 >
                   {Array.from({ length: 5 }).map((_, starIdx) => (
                     <StarIcon key={starIdx} className="h-4 w-4" />
@@ -93,10 +94,10 @@ export function TestimonialsSection() {
           ))}
         </div>
 
-        {/* Mobile discrete indicators */}
+        {/* Mobile discrete indicators with 44x44px touch targets */}
         <div
-          className="mt-4 flex items-center justify-center gap-2 md:hidden"
-          role="tablist"
+          className="mt-2 flex items-center justify-center gap-1 md:hidden"
+          role="group"
           aria-label="Indicadores de depoimentos"
         >
           {TESTIMONIALS.map((item, idx) => (
@@ -105,13 +106,17 @@ export function TestimonialsSection() {
               type="button"
               onClick={() => scrollToCard(idx)}
               aria-label={`Ver depoimento ${idx + 1}: ${item.name}`}
-              aria-selected={activeIndex === idx}
-              className={`h-2.5 rounded-full transition-all duration-200 ${
-                activeIndex === idx
-                  ? 'w-6 bg-[#E87908]'
-                  : 'w-2.5 bg-[#C47A2C]/40 hover:bg-[#C47A2C]/70'
-              }`}
-            />
+              aria-current={activeIndex === idx ? 'true' : undefined}
+              className="flex h-11 min-w-[44px] items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A210E]"
+            >
+              <span
+                className={`block h-2.5 rounded-full transition-all duration-200 ${
+                  activeIndex === idx
+                    ? 'w-7 bg-[#B05600]'
+                    : 'w-2.5 bg-[#783B12]/45'
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>

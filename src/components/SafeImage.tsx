@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 
 interface SafeImageProps {
   src: string;
+  srcSet?: string;
   alt: string;
   width: number;
   height: number;
@@ -15,6 +16,7 @@ interface SafeImageProps {
 
 export function SafeImage({
   src,
+  srcSet,
   alt,
   width,
   height,
@@ -68,6 +70,7 @@ export function SafeImage({
   return (
     <img
       src={src}
+      srcSet={srcSet}
       alt={alt}
       width={width}
       height={height}
@@ -75,7 +78,6 @@ export function SafeImage({
       decoding={decoding}
       fetchPriority={fetchPriority}
       sizes={sizes}
-      referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}
     />
