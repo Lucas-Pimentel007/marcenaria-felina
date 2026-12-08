@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --bg-dark: #4A210E;
+  --bg-dark-alt: #3E1B0B;
+  --bg-wood: #783B12;
+  --accent-caramel: #C47A2C;
+  --accent-orange: #E87908;
+  --accent-orange-hover: #D26A03;
+  --bg-cream: #FFF3E2;
+  --surface-gold: #F5D9AC;
+  --text-light: #FFFFFF;
+  --text-dark: #241A14;
+  --font-display: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native details/summary FAQ animation-free instant toggle */
+details.faq-item > summary {
+  list-style: none;
+}
+details.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+details.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Pure CSS infinite horizontal marquee (~30px/s) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.carousel-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 52s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Mobile testimonials horizontal snap container without visible scrollbar */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

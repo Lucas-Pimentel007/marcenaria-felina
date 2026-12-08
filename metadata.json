@@ -1,0 +1,6 @@
+{
+  "name": "50 Projetos Visuais de Marcenaria Felina",
+  "description": "Material digital em PDF com 50 projetos visuais de marcenaria felina, medidas sugeridas, materiais, planos de corte e orientações passo a passo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
