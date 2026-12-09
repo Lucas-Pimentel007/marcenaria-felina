@@ -16,7 +16,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://i.ibb.co https://www.facebook.com data: blob:; connect-src 'self' https://www.facebook.com https://connect.facebook.net; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://app.zuptos.com.br; object-src 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://lowtrack.com.br https://*.lowtrack.com.br https://connect.facebook.net https://*.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://i.ibb.co https://lowtrack.com.br https://*.lowtrack.com.br https://www.facebook.com https://*.facebook.com https://*.fbcdn.net data: blob:; connect-src 'self' https://lowtrack.com.br https://*.lowtrack.com.br https://www.facebook.com https://*.facebook.com https://connect.facebook.net https://*.facebook.net; frame-src 'self' https://www.facebook.com https://*.facebook.com https://lowtrack.com.br https://*.lowtrack.com.br; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://app.zuptos.com.br https://www.facebook.com; object-src 'none'; upgrade-insecure-requests"
         },
         {
           "key": "Cross-Origin-Opener-Policy",

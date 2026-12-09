@@ -481,8 +481,14 @@ export default function App() {
 
                 <div className="mt-8 border-t border-[#C47A2C]/25 pt-6 text-center">
                   <p className="text-sm font-medium text-[#783B12]">Pagamento único de apenas:</p>
-                  <p className="font-display mt-1 text-4xl font-extrabold text-[#4A210E] tabular-nums">
+                  <p className="font-display mt-1 text-sm font-bold text-[#5A4A40] tabular-nums">
+                    de <span className="line-through">R$ 39,90</span>
+                  </p>
+                  <p className="font-display mt-0.5 text-4xl font-extrabold text-[#4A210E] tabular-nums">
                     R$ 17,90
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-[#783B12] tabular-nums">
+                    ou 3x de R$6,47 no cartão
                   </p>
 
                   <button
@@ -544,8 +550,14 @@ export default function App() {
 
                 <div className="mt-6 border-t border-[#C47A2C]/35 pt-6 text-center">
                   <p className="text-sm font-medium text-[#783B12]">Pagamento único de apenas:</p>
-                  <p className="font-display mt-1 text-4xl font-black text-[#B05600] tabular-nums sm:text-5xl">
+                  <p className="font-display mt-1 text-sm font-bold text-[#5A4A40] tabular-nums">
+                    de <span className="line-through">R$ 39,90</span>
+                  </p>
+                  <p className="font-display mt-0.5 text-4xl font-black text-[#B05600] tabular-nums sm:text-5xl">
                     R$ 27,90
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-[#783B12] tabular-nums">
+                    ou 3x de R$10,08 no cartão
                   </p>
 
                   <a
