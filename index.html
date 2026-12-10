@@ -18,24 +18,74 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#4A210E" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Self-hosted critical font preloads (eliminates 958ms external font chain and font-swap CLS) -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/montserrat-700-900.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/poppins-400.woff2"
+      crossorigin
+    />
 
+    <!-- LCP Hero mockup preload -->
     <link
       rel="preload"
       as="image"
-      imagesrcset="/images/mockup_principal_400.webp 400w, /images/mockup_principal_680.webp 680w"
+      imagesrcset="/images/mockup_principal_450.webp 450w, /images/mockup_principal_630.webp 630w"
       imagesizes="(max-width: 640px) 92vw, 520px"
       fetchpriority="high"
     />
 
+    <link rel="dns-prefetch" href="https://lowtrack.com.br" />
+
+    <!-- Deferred LowTrack + Facebook Pixel loader: preserves full tracking without blocking FCP/LCP -->
     <script>
-      window.pixelId = "lt_px_d88d4b42f1b0";
-      var a = document.createElement("script");
-      a.setAttribute("async", "");
-      a.setAttribute("defer", "");
-      a.setAttribute("src", "https://lowtrack.com.br/pixel.js");
-      document.head.appendChild(a);
+      (function () {
+        var pixelLoaded = false;
+        var events = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel', 'mousemove'];
+
+        function loadLowTrackPixel() {
+          if (pixelLoaded) return;
+          pixelLoaded = true;
+          for (var i = 0; i < events.length; i++) {
+            window.removeEventListener(events[i], loadLowTrackPixel);
+          }
+          window.pixelId = 'lt_px_d88d4b42f1b0';
+          var a = document.createElement('script');
+          a.async = true;
+          a.defer = true;
+          a.src = 'https://lowtrack.com.br/pixel.js';
+          document.head.appendChild(a);
+        }
+
+        window.__ensureLowTrackPixel = loadLowTrackPixel;
+
+        for (var i = 0; i < events.length; i++) {
+          window.addEventListener(events[i], loadLowTrackPixel, {
+            once: true,
+            passive: true,
+          });
+        }
+
+        if (document.readyState === 'complete') {
+          setTimeout(loadLowTrackPixel, 1800);
+        } else {
+          window.addEventListener(
+            'load',
+            function () {
+              setTimeout(loadLowTrackPixel, 1800);
+            },
+            { once: true }
+          );
+        }
+      })();
     </script>
   </head>
   <body class="bg-[#4A210E] text-white antialiased selection:bg-[#E87908] selection:text-white">
@@ -64,19 +114,34 @@
                   PROJETOS VISUAIS, MEDIDAS E ORIENTAÇÕES PASSO A PASSO!
                 </span>
               </p>
-              <div class="mx-auto mt-6 max-w-[360px] sm:max-w-[520px]">
+              <div class="mx-auto mt-6 aspect-square w-full max-w-[360px] sm:max-w-[520px]">
                 <img
-                  src="/images/mockup_principal_680.webp"
-                  srcset="/images/mockup_principal_400.webp 400w, /images/mockup_principal_680.webp 680w"
+                  src="/images/mockup_principal_630.webp"
+                  srcset="/images/mockup_principal_450.webp 450w, /images/mockup_principal_630.webp 630w"
                   sizes="(max-width: 640px) 92vw, 520px"
                   alt="Mockup completo dos 50 Projetos Visuais de Marcenaria Felina e seis bônus exclusivos"
-                  width="680"
-                  height="680"
+                  width="630"
+                  height="630"
                   loading="eager"
                   decoding="sync"
                   fetchpriority="high"
-                  class="mx-auto aspect-square h-auto w-full object-contain"
+                  class="mx-auto aspect-square h-full w-full object-contain"
                 />
+              </div>
+              <div class="mx-auto mt-6 max-w-2xl space-y-3 text-[15px] leading-relaxed text-white/95 sm:text-base">
+                <p>
+                  Tenha em mãos 50 projetos visuais para fabricar móveis e acessórios felinos sem
+                  precisar começar cada projeto do zero.
+                </p>
+                <p>
+                  Consulte medidas, materiais, planos de corte e orientações ilustradas de montagem
+                  para transformar madeira em peças funcionais, decorativas e com potencial de
+                  comercialização.
+                </p>
+                <p class="text-[#F5D9AC]">
+                  Ideal para quem deseja ampliar seu catálogo, desenvolver novos produtos ou explorar
+                  oportunidades dentro do mercado pet.
+                </p>
               </div>
             </div>
           </section>

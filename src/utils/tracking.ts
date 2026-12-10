@@ -13,7 +13,15 @@ export const CHECKOUT_URLS = {
 
 export type PlanKey = keyof typeof CHECKOUT_URLS;
 
+export const PLAN_PRICING: Record<PlanKey, { value: number; currency: 'BRL' }> = {
+  basic: { value: 17.9, currency: 'BRL' },
+  upgrade: { value: 22.9, currency: 'BRL' },
+  complete: { value: 27.9, currency: 'BRL' },
+};
+
 const STORAGE_KEY = 'mf_campaign_params_v1';
+const LOWTRACK_PIXEL_ID = 'lt_px_d88d4b42f1b0';
+const LOWTRACK_IC_ENDPOINT = 'https://lowtrack.com.br/api/ic';
 
 export function captureCampaignParams(): Record<string, string> {
   if (typeof window === 'undefined') return {};
@@ -135,6 +143,67 @@ export function syncAllCheckoutTargets(): void {
       }
     }
   });
+}
+
+function getCookie(name: string): string | undefined {
+  if (typeof document === 'undefined') return undefined;
+  try {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const match = document.cookie.match(new RegExp(`(?:^| )${escaped}=([^;]+)`));
+    return match ? decodeURIComponent(match[1]) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export function handleCheckoutClick(plan: PlanKey): void {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+  const campaignParams = captureCampaignParams();
+  const clickId = getCookie('_lt_click_id');
+  const fbp = getCookie('_fbp');
+  const fbc = getCookie('_fbc');
+  const pricing = PLAN_PRICING[plan];
+
+  const payload: Record<string, string | number> = {
+    event: 'InitiateCheckout',
+    pixel_id: LOWTRACK_PIXEL_ID,
+    plan,
+    value: pricing.value,
+    currency: pricing.currency,
+    page: window.location.href,
+    referrer: document.referrer || '',
+    ...campaignParams,
+  };
+
+  if (clickId) payload.click_id = clickId;
+  if (fbp) payload.fbp = fbp;
+  if (fbc) payload.fbc = fbc;
+
+  const body = JSON.stringify(payload);
+  let sent = false;
+
+  if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+    try {
+      const blob = new Blob([body], { type: 'application/json' });
+      sent = navigator.sendBeacon(LOWTRACK_IC_ENDPOINT, blob);
+    } catch {
+      sent = false;
+    }
+  }
+
+  if (!sent && typeof fetch === 'function') {
+    void fetch(LOWTRACK_IC_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+      keepalive: true,
+      credentials: 'omit',
+      mode: 'cors',
+    }).catch(() => {
+      // Ignore network errors during immediate navigation
+    });
+  }
 }
 
 export function initTrackingDeferred(): () => void {

@@ -22,6 +22,7 @@ import {
 } from './data/salesContent';
 import {
   buildCheckoutUrl,
+  handleCheckoutClick,
   initTrackingDeferred,
 } from './utils/tracking';
 
@@ -563,6 +564,7 @@ export default function App() {
                     href={completeCheckoutUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => handleCheckoutClick('complete')}
                     className="font-display mt-5 flex min-h-[56px] w-full items-center justify-center rounded-xl bg-[#B05600] px-6 py-4 text-center text-base font-extrabold uppercase tracking-wide text-white shadow-lg transition-colors hover:bg-[#964900] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A210E]"
                   >
                     QUERO O PLANO COMPLETO
