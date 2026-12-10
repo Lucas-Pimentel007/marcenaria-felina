@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { CheckIcon } from './components/Icons';
-import { initTrackingDeferred } from './utils/tracking';
+import { ensureTrackingPixelLoaded, initTrackingDeferred } from './utils/tracking';
 
 const loadBelowFoldSections = () => import('./components/BelowFoldSections');
 const BelowFoldSections = lazy(loadBelowFoldSections);
@@ -32,6 +32,7 @@ export default function App() {
 
   const scrollToPlans = useCallback((e?: React.MouseEvent<HTMLAnchorElement>) => {
     if (e) e.preventDefault();
+    ensureTrackingPixelLoaded();
     const target = document.getElementById('planos');
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -51,10 +52,12 @@ export default function App() {
   }, []);
 
   const handleOpenUpgrade = useCallback(() => {
+    ensureTrackingPixelLoaded();
     setIsUpgradeOpen(true);
   }, []);
 
   const handlePrefetchModal = useCallback(() => {
+    ensureTrackingPixelLoaded();
     void loadUpgradeModal();
   }, []);
 

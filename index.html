@@ -43,11 +43,13 @@
       fetchpriority="high"
     />
 
+    <link rel="dns-prefetch" href="https://lowtrack.com.br" />
+
     <!-- Deferred LowTrack + Facebook Pixel loader: preserves full tracking without blocking FCP/LCP -->
     <script>
       (function () {
         var pixelLoaded = false;
-        var events = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+        var events = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel', 'mousemove'];
 
         function loadLowTrackPixel() {
           if (pixelLoaded) return;
@@ -63,6 +65,8 @@
           document.head.appendChild(a);
         }
 
+        window.__ensureLowTrackPixel = loadLowTrackPixel;
+
         for (var i = 0; i < events.length; i++) {
           window.addEventListener(events[i], loadLowTrackPixel, {
             once: true,
@@ -71,12 +75,12 @@
         }
 
         if (document.readyState === 'complete') {
-          setTimeout(loadLowTrackPixel, 3200);
+          setTimeout(loadLowTrackPixel, 1800);
         } else {
           window.addEventListener(
             'load',
             function () {
-              setTimeout(loadLowTrackPixel, 3200);
+              setTimeout(loadLowTrackPixel, 1800);
             },
             { once: true }
           );

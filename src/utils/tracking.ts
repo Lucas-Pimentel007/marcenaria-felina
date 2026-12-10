@@ -1,8 +1,10 @@
 /**
- * Campaign parameter attribution module.
- * Forwards ALL window.location.search parameters to every checkout link,
- * form, and iframe while preserving existing destination parameters.
- * Pixel tracking is handled exclusively by the LowTrack script in index.html.
+ * Campaign parameter attribution & LowTrack InitiateCheckout safety module.
+ * - Forwards ALL window.location.search parameters to every checkout link,
+ *   form, and iframe while preserving existing destination parameters.
+ * - Keeps checkout links as genuine native external <a href> tags.
+ * - Guarantees LowTrack IC fires even if the user clicks checkout before
+ *   the deferred pixel.js finishes loading or inside fast mobile WebViews.
  */
 
 export const CHECKOUT_URLS = {
@@ -14,6 +16,22 @@ export const CHECKOUT_URLS = {
 export type PlanKey = keyof typeof CHECKOUT_URLS;
 
 const STORAGE_KEY = 'mf_campaign_params_v1';
+const LOWTRACK_PIXEL_ID = 'lt_px_d88d4b42f1b0';
+
+declare global {
+  interface Window {
+    pixelId?: string;
+    __ensureLowTrackPixel?: () => void;
+    LowTrack?: {
+      getClickId?: () => string;
+      getUtms?: () => Record<string, string>;
+      getFbp?: () => string;
+      getFbc?: () => string;
+      trackIC?: () => void;
+      getPixelIds?: () => string[];
+    };
+  }
+}
 
 export function captureCampaignParams(): Record<string, string> {
   if (typeof window === 'undefined') return {};
@@ -135,6 +153,130 @@ export function syncAllCheckoutTargets(): void {
       }
     }
   });
+}
+
+export function ensureTrackingPixelLoaded(): void {
+  if (typeof window === 'undefined') return;
+  window.__ensureLowTrackPixel?.();
+}
+
+function readCookie(name: string): string | null {
+  try {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const match = document.cookie.match(new RegExp(`(?:^| )${escaped}=([^;]+)`));
+    return match ? decodeURIComponent(match[1]) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCookie(name: string, value: string, days: number): void {
+  try {
+    const d = new Date();
+    d.setTime(d.getTime() + days * 86400000);
+    document.cookie = `${name}=${encodeURIComponent(value)};expires=${d.toUTCString()};path=/;SameSite=Lax`;
+  } catch {
+    // Ignore cookie errors in restricted contexts
+  }
+}
+
+function getOrCreateFbp(): string {
+  const existing = readCookie('_fbp');
+  if (existing) return existing;
+  const created = `fb.1.${Date.now()}.${Math.floor(Math.random() * 2147483647)}`;
+  writeCookie('_fbp', created, 90);
+  return created;
+}
+
+function getOrCreateFbc(fbclid: string): string {
+  const existing = readCookie('_fbc');
+  if (existing) return existing;
+  if (!fbclid) return '';
+  const created = `fb.1.${Date.now()}.${fbclid}`;
+  writeCookie('_fbc', created, 90);
+  return created;
+}
+
+let lastFallbackIcAt = 0;
+
+/**
+ * Safeguard invoked in React bubble phase on checkout <a> clicks.
+ * - If pixel.js capture listener already fired IC, LowTrack.trackIC() is
+ *   automatically throttled (700ms guard) with zero duplication.
+ * - If pixel.js had not loaded yet, dispatches /api/click (if needed) + /api/ic
+ *   with keepalive:true using the exact same LowTrack payload format.
+ */
+export function handleCheckoutClick(): void {
+  if (typeof window === 'undefined') return;
+
+  ensureTrackingPixelLoaded();
+
+  if (window.LowTrack && typeof window.LowTrack.trackIC === 'function') {
+    window.LowTrack.trackIC();
+    return;
+  }
+
+  const now = Date.now();
+  if (now - lastFallbackIcAt < 700) return;
+  lastFallbackIcAt = now;
+
+  const params = captureCampaignParams();
+  let clickId = readCookie('_lt_click_id');
+  const isNewClick = !clickId;
+
+  if (!clickId) {
+    clickId = `lt_${now}_${Math.random().toString(36).slice(2, 11)}`;
+    writeCookie('_lt_click_id', clickId, 30);
+  }
+
+  const utms = {
+    utm_source: params.utm_source || '',
+    utm_medium: params.utm_medium || '',
+    utm_campaign: params.utm_campaign || '',
+    utm_content: params.utm_content || '',
+    utm_term: params.utm_term || '',
+    fbclid: params.fbclid || '',
+  };
+
+  if (!readCookie('_lt_utms')) {
+    writeCookie('_lt_utms', JSON.stringify(utms), 30);
+  }
+
+  const fbp = getOrCreateFbp();
+  const fbc = getOrCreateFbc(utms.fbclid);
+
+  const icPayload = {
+    pixel_id: LOWTRACK_PIXEL_ID,
+    click_id: clickId,
+    page: window.location.href,
+    referrer: document.referrer || '',
+    fbp,
+    fbc,
+    utm_source: utms.utm_source,
+    utm_medium: utms.utm_medium,
+    utm_campaign: utms.utm_campaign,
+    utm_content: utms.utm_content,
+    utm_term: utms.utm_term,
+  };
+
+  const sendJson = (endpoint: string, body: Record<string, string>) =>
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      keepalive: true,
+      credentials: 'omit',
+      mode: 'cors',
+    }).catch(() => {});
+
+  if (isNewClick) {
+    void sendJson('https://lowtrack.com.br/api/click', {
+      ...icPayload,
+      fbclid: utms.fbclid,
+    }).then(() => sendJson('https://lowtrack.com.br/api/ic', icPayload));
+  } else {
+    void sendJson('https://lowtrack.com.br/api/ic', icPayload);
+  }
 }
 
 export function initTrackingDeferred(): () => void {

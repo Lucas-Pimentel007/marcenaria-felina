@@ -1,6 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import { ASSETS, UPGRADE_BENEFITS } from '../data/salesContent';
-import { buildCheckoutUrl } from '../utils/tracking';
+import {
+  buildCheckoutUrl,
+  ensureTrackingPixelLoaded,
+  handleCheckoutClick,
+} from '../utils/tracking';
 import { CheckIcon, CloseIcon } from './Icons';
 import { SafeImage } from './SafeImage';
 
@@ -13,6 +17,7 @@ export default function UpgradeModal({ onClose }: UpgradeModalProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    ensureTrackingPixelLoaded();
     const previousFocus = document.activeElement as HTMLElement | null;
     closeBtnRef.current?.focus();
 
@@ -137,7 +142,8 @@ export default function UpgradeModal({ onClose }: UpgradeModalProps) {
           <a
             href={upgradeUrl}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener"
+            onClick={handleCheckoutClick}
             className="font-display flex min-h-[52px] w-full items-center justify-center rounded-xl bg-[#B05600] px-5 py-3.5 text-center text-sm font-extrabold uppercase tracking-wide text-white shadow-md transition-colors hover:bg-[#964900] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A210E] sm:text-base"
           >
             SIM! QUERO OS 6 BÔNUS POR APENAS R$ 5 A MAIS
@@ -146,7 +152,8 @@ export default function UpgradeModal({ onClose }: UpgradeModalProps) {
           <a
             href={basicUrl}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener"
+            onClick={handleCheckoutClick}
             className="inline-flex min-h-[44px] items-center justify-center px-2 py-2 text-center text-xs font-medium text-[#783B12] underline underline-offset-4 transition-colors hover:text-[#4A210E] sm:text-sm"
           >
             Não, obrigado. Quero continuar apenas com os 50 projetos por R$ 17,90.
