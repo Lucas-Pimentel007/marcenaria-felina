@@ -16,7 +16,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://lowtrack.com.br https://*.lowtrack.com.br https://connect.facebook.net https://*.facebook.net https://*.facebook.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://lowtrack.com.br https://*.lowtrack.com.br https://www.facebook.com https://*.facebook.com https://graph.facebook.com https://connect.facebook.net https://*.facebook.net; frame-src 'self' https://www.facebook.com https://*.facebook.com https://lowtrack.com.br https://*.lowtrack.com.br; frame-ancestors 'self' https://lowtrack.com.br https://*.facebook.com https://business.facebook.com; base-uri 'self'; form-action 'self' https://app.zuptos.com.br https://www.facebook.com https://*.facebook.com; object-src 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://lowtrack.com.br https://*.lowtrack.com.br https://connect.facebook.net https://*.facebook.net https://*.facebook.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://lowtrack.com.br https://*.lowtrack.com.br https://www.facebook.com https://*.facebook.com https://graph.facebook.com https://connect.facebook.net https://*.facebook.net; frame-src 'self' https://www.facebook.com https://*.facebook.com https://lowtrack.com.br https://*.lowtrack.com.br; frame-ancestors 'self' https://lowtrack.com.br https://*.facebook.com https://business.facebook.com; base-uri 'self'; form-action 'self' https://app.zuptos.com.br https://www.facebook.com https://*.facebook.com; object-src 'none'; upgrade-insecure-requests"
         },
         {
           "key": "Cross-Origin-Opener-Policy",
@@ -34,15 +34,6 @@
     },
     {
       "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/fonts/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
